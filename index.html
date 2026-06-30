@@ -13,8 +13,6 @@
             --card: #ffffff;
             --border: #dadce0;
             --text: #202124;
-            --subtle: #5f6368;
-            --highlight: #e8f0fe;
         }
 
         * {
@@ -24,7 +22,7 @@
         }
 
         body {
-            font-family: 'Segoe UI', 'Cairo', Tahoma, sans-serif;
+            font-family: 'Segoe UI', 'Cairo', 'Noto Naskh Arabic', Tahoma, sans-serif;
             background: #e8eaed;
             color: var(--text);
             line-height: 1.7;
@@ -34,7 +32,7 @@
         }
 
         .app-container {
-            max-width: 600px;
+            max-width: 700px;
             width: 100%;
             background: var(--bg);
             border-radius: 20px;
@@ -50,26 +48,24 @@
             color: white;
             padding: 18px 20px;
             text-align: center;
-            position: relative;
         }
         .header .logo {
-            font-size: 1.6rem;
+            font-size: 1.8rem;
             font-weight: 700;
-            letter-spacing: 1px;
         }
         .header .subtitle {
-            font-size: 0.85rem;
+            font-size: 0.95rem;
             opacity: 0.9;
-            margin-top: 2px;
+            margin-top: 4px;
         }
         .score-pill {
             background: rgba(255, 255, 255, 0.2);
             border-radius: 30px;
-            padding: 6px 16px;
+            padding: 8px 20px;
             display: inline-block;
-            margin-top: 8px;
+            margin-top: 10px;
             font-weight: 600;
-            font-size: 1rem;
+            font-size: 1.1rem;
         }
 
         .content {
@@ -80,63 +76,96 @@
         .exercise-card {
             background: var(--card);
             border-radius: 16px;
-            padding: 18px 16px;
+            padding: 20px 16px;
             margin-bottom: 16px;
             border: 1px solid var(--border);
             box-shadow: 0 1px 4px rgba(0, 0, 0, 0.03);
+            overflow-x: auto;
         }
         .exercise-title {
             font-weight: 700;
-            font-size: 1.1rem;
+            font-size: 1.2rem;
             color: var(--primary);
-            margin-bottom: 12px;
+            margin-bottom: 14px;
             display: flex;
             align-items: center;
-            gap: 8px;
-            border-bottom: 1px solid #e0e0e0;
-            padding-bottom: 8px;
+            gap: 10px;
+            border-bottom: 2px solid #e0e0e0;
+            padding-bottom: 10px;
         }
         .exercise-title .num {
             background: var(--primary);
             color: white;
             border-radius: 50%;
-            width: 28px;
-            height: 28px;
+            width: 32px;
+            height: 32px;
             display: inline-flex;
             align-items: center;
             justify-content: center;
-            font-size: 0.9rem;
+            font-size: 1rem;
+            min-width: 32px;
         }
 
+        /* الجدول */
+        .table-wrapper {
+            overflow-x: auto;
+            -webkit-overflow-scrolling: touch;
+        }
         table {
             width: 100%;
             border-collapse: collapse;
-            font-size: 0.9rem;
-            margin: 10px 0;
+            font-size: 1.05rem;
+            margin: 12px 0;
+            min-width: 500px;
         }
-        th,
-        td {
+        th, td {
             border: 1px solid #d0d5dd;
-            padding: 10px 6px;
+            padding: 14px 10px;
             text-align: center;
             vertical-align: middle;
+            white-space: nowrap;
         }
         th {
             background: #f1f3f4;
-            font-weight: 600;
-            font-size: 0.8rem;
+            font-weight: 700;
+            font-size: 0.9rem;
             color: #3c4043;
+            white-space: nowrap;
         }
+        td {
+            font-size: 1.15rem;
+            font-weight: 500;
+            min-width: 80px;
+        }
+
+        .ltr-number {
+            direction: ltr;
+            unicode-bidi: isolate;
+            display: inline-block;
+            font-size: 1.2rem;
+            font-weight: 600;
+            white-space: nowrap;
+        }
+
+        /* المدخلات */
         input {
-            width: 85px;
-            padding: 10px 8px;
+            width: 90px;
+            padding: 14px 10px;
             border: 2px solid #dadce0;
             border-radius: 12px;
-            font-size: 0.95rem;
+            font-size: 1.1rem;
             text-align: center;
             font-family: inherit;
             transition: all 0.15s;
             background: #fafafa;
+            direction: ltr;
+            unicode-bidi: isolate;
+            font-weight: 500;
+        }
+        input[type="text"] {
+            direction: rtl;
+            text-align: right;
+            width: 100%;
         }
         input:focus {
             outline: none;
@@ -148,36 +177,36 @@
             border-color: var(--correct) !important;
             background: #e6f4ea;
             color: var(--correct);
-            font-weight: 600;
+            font-weight: 700;
         }
         input.wrong-input {
             border-color: var(--wrong) !important;
             background: #fce8e6;
             color: var(--wrong);
-            font-weight: 600;
+            font-weight: 700;
         }
 
         .feedback-inline {
-            font-size: 0.8rem;
-            margin-top: 4px;
-            min-height: 20px;
+            font-size: 0.9rem;
+            margin-top: 6px;
+            min-height: 22px;
             font-weight: 600;
-        }
-        .feedback-inline.correct {
-            color: var(--correct);
-        }
-        .feedback-inline.wrong {
-            color: var(--wrong);
         }
 
         .clue-box {
             background: #fff9e6;
             border: 1px dashed #f9ab00;
             border-radius: 12px;
-            padding: 12px;
-            margin: 8px 0;
-            font-style: italic;
+            padding: 14px;
+            margin: 10px 0;
             color: #5f4b00;
+            text-align: right;
+            font-size: 1rem;
+        }
+
+        p {
+            font-size: 1rem;
+            margin: 8px 0;
         }
 
         .btn {
@@ -185,21 +214,17 @@
             color: white;
             border: none;
             border-radius: 30px;
-            padding: 14px 24px;
-            font-size: 1rem;
+            padding: 16px 24px;
+            font-size: 1.1rem;
             font-weight: 600;
             cursor: pointer;
             width: 100%;
-            margin: 10px 0 6px;
+            margin: 12px 0 6px;
             transition: 0.2s;
             font-family: inherit;
-            letter-spacing: 0.5px;
         }
         .btn:hover {
             background: #1557b0;
-        }
-        .btn:active {
-            transform: scale(0.97);
         }
         .btn-outline {
             background: white;
@@ -207,15 +232,12 @@
             border: 2px solid var(--primary);
             margin-top: 4px;
         }
-        .btn-outline:hover {
-            background: #e8f0fe;
-        }
 
         .result-panel {
             background: white;
             border-radius: 16px;
-            padding: 18px;
-            margin-top: 10px;
+            padding: 20px;
+            margin-top: 12px;
             border: 1px solid var(--border);
             display: none;
         }
@@ -223,37 +245,40 @@
             display: block;
         }
         .final-score {
-            font-size: 2rem;
+            font-size: 2.5rem;
             font-weight: 700;
             text-align: center;
-            margin: 10px 0;
+            margin: 12px 0;
         }
         .weakness-list {
             list-style: none;
             padding: 0;
-            margin: 12px 0;
+            margin: 14px 0;
         }
         .weakness-list li {
             background: #fce8e6;
-            margin: 6px 0;
-            padding: 10px 14px;
+            margin: 8px 0;
+            padding: 12px 16px;
             border-radius: 12px;
             border-right: 4px solid var(--wrong);
+            text-align: right;
+            font-size: 1rem;
         }
         .strength-msg {
             background: #e6f4ea;
             color: var(--correct);
-            padding: 12px;
+            padding: 14px;
             border-radius: 12px;
             text-align: center;
             font-weight: 600;
+            font-size: 1.1rem;
         }
 
         .footer {
             text-align: center;
-            padding: 12px;
+            padding: 14px;
             color: #80868b;
-            font-size: 0.75rem;
+            font-size: 0.85rem;
         }
     </style>
 </head>
@@ -267,62 +292,64 @@
 
         <div class="content" id="exercisesContainer">
             <!-- التمرين الأول -->
-            <div class="exercise-card" id="ex1">
+            <div class="exercise-card">
                 <div class="exercise-title"><span class="num">1</span> التمييز بين الرقم والعدد</div>
+                <div class="table-wrapper">
                 <table>
                     <tr><th>العدد</th><th>رقم العشرات</th><th>عدد العشرات</th><th>رقم المئات</th><th>عدد المئات</th></tr>
-                    <tr><td>25 413</td><td>1</td><td>2541</td><td>4</td><td>254</td></tr>
-                    <tr><td>87 062</td><td><input type="number" id="q1a" placeholder="؟"></td><td><input type="number" id="q1b" placeholder="؟"></td><td><input type="number" id="q1c" placeholder="؟"></td><td><input type="number" id="q1d" placeholder="؟"></td></tr>
-                    <tr><td>30 945</td><td><input type="number" id="q1e" placeholder="؟"></td><td><input type="number" id="q1f" placeholder="؟"></td><td><input type="number" id="q1g" placeholder="؟"></td><td><input type="number" id="q1h" placeholder="؟"></td></tr>
-                    <tr><td>61 500</td><td><input type="number" id="q1i" placeholder="؟"></td><td><input type="number" id="q1j" placeholder="؟"></td><td><input type="number" id="q1k" placeholder="؟"></td><td><input type="number" id="q1l" placeholder="؟"></td></tr>
+                    <tr><td><span class="ltr-number">25 413</span></td><td><span class="ltr-number">1</span></td><td><span class="ltr-number">2541</span></td><td><span class="ltr-number">4</span></td><td><span class="ltr-number">254</span></td></tr>
+                    <tr><td><span class="ltr-number">87 062</span></td><td><input type="text" id="q1a" placeholder="؟"></td><td><input type="text" id="q1b" placeholder="؟"></td><td><input type="text" id="q1c" placeholder="؟"></td><td><input type="text" id="q1d" placeholder="؟"></td></tr>
+                    <tr><td><span class="ltr-number">30 945</span></td><td><input type="text" id="q1e" placeholder="؟"></td><td><input type="text" id="q1f" placeholder="؟"></td><td><input type="text" id="q1g" placeholder="؟"></td><td><input type="text" id="q1h" placeholder="؟"></td></tr>
+                    <tr><td><span class="ltr-number">61 500</span></td><td><input type="text" id="q1i" placeholder="؟"></td><td><input type="text" id="q1j" placeholder="؟"></td><td><input type="text" id="q1k" placeholder="؟"></td><td><input type="text" id="q1l" placeholder="؟"></td></tr>
                 </table>
+                </div>
             </div>
 
             <!-- التمرين الثاني -->
-            <div class="exercise-card" id="ex2">
+            <div class="exercise-card">
                 <div class="exercise-title"><span class="num">2</span> البحث عن العدد المجهول</div>
-                <div class="clue-box">أ) أنا عددٌ، عددُ مئاتي هو 452، ورقمُ آحادي 7، ورقمُ عشراتي 0. فمن أنا؟</div>
-                <input type="number" id="q2a" placeholder="العدد هو...">
+                <div class="clue-box">أ) أنا عدد، عدد مئاتي هو <span class="ltr-number">452</span>، ورقم آحادي <span class="ltr-number">7</span>، ورقم عشراتي <span class="ltr-number">0</span>. فمن أنا؟</div>
+                <input type="text" id="q2a" placeholder="العدد هو..." style="direction:ltr; text-align:center; width:200px;">
                 <div class="feedback-inline" id="f2a"></div>
 
-                <div class="clue-box">ب) أنا عددٌ أساوي: (7 × 10000) + (9 × 100) + 4</div>
-                <input type="number" id="q2b" placeholder="العدد هو...">
+                <div class="clue-box">ب) أنا عدد أساوي: (<span class="ltr-number">7</span> × <span class="ltr-number">10000</span>) + (<span class="ltr-number">9</span> × <span class="ltr-number">100</span>) + <span class="ltr-number">4</span></div>
+                <input type="text" id="q2b" placeholder="العدد هو..." style="direction:ltr; text-align:center; width:200px;">
                 <div class="feedback-inline" id="f2b"></div>
 
-                <div class="clue-box">ج) أنا عددٌ أتكون من: 36 ألفاً و 15 مائة و 2 وحدات. <br><small>(تنبيه: انتبه للمئات والآلاف!)</small></div>
-                <input type="number" id="q2c" placeholder="العدد هو...">
+                <div class="clue-box">ج) أنا عدد أتكون من: <span class="ltr-number">36</span> ألفاً و <span class="ltr-number">15</span> مائة و <span class="ltr-number">2</span> وحدات.</div>
+                <input type="text" id="q2c" placeholder="العدد هو..." style="direction:ltr; text-align:center; width:200px;">
                 <div class="feedback-inline" id="f2c"></div>
             </div>
 
             <!-- التمرين الثالث -->
-            <div class="exercise-card" id="ex3">
+            <div class="exercise-card">
                 <div class="exercise-title"><span class="num">3</span> حصر الأعداد بين عشرتي آلاف</div>
-                <p>... &lt; 34 512 &lt; ...</p>
-                <input type="number" id="q3aL" placeholder="الأصغر"> &nbsp; &lt; 34 512 &lt; &nbsp; <input type="number" id="q3aR" placeholder="الأكبر">
+                <p>... &lt; <span class="ltr-number">34 512</span> &lt; ...</p>
+                <input type="text" id="q3aL" placeholder="الأصغر" style="direction:ltr; text-align:center; width:120px;"> &nbsp; &lt; <span class="ltr-number">34 512</span> &lt; &nbsp; <input type="text" id="q3aR" placeholder="الأكبر" style="direction:ltr; text-align:center; width:120px;">
                 <div class="feedback-inline" id="f3a"></div>
 
-                <p style="margin-top:12px;">... &lt; 81 099 &lt; ...</p>
-                <input type="number" id="q3bL" placeholder="الأصغر"> &nbsp; &lt; 81 099 &lt; &nbsp; <input type="number" id="q3bR" placeholder="الأكبر">
+                <p style="margin-top:14px;">... &lt; <span class="ltr-number">81 099</span> &lt; ...</p>
+                <input type="text" id="q3bL" placeholder="الأصغر" style="direction:ltr; text-align:center; width:120px;"> &nbsp; &lt; <span class="ltr-number">81 099</span> &lt; &nbsp; <input type="text" id="q3bR" placeholder="الأكبر" style="direction:ltr; text-align:center; width:120px;">
                 <div class="feedback-inline" id="f3b"></div>
 
-                <p style="margin-top:12px;">... &lt; 59 600 &lt; ...</p>
-                <input type="number" id="q3cL" placeholder="الأصغر"> &nbsp; &lt; 59 600 &lt; &nbsp; <input type="number" id="q3cR" placeholder="الأكبر">
+                <p style="margin-top:14px;">... &lt; <span class="ltr-number">59 600</span> &lt; ...</p>
+                <input type="text" id="q3cL" placeholder="الأصغر" style="direction:ltr; text-align:center; width:120px;"> &nbsp; &lt; <span class="ltr-number">59 600</span> &lt; &nbsp; <input type="text" id="q3cR" placeholder="الأكبر" style="direction:ltr; text-align:center; width:120px;">
                 <div class="feedback-inline" id="f3c"></div>
             </div>
 
             <!-- التمرين الرابع -->
-            <div class="exercise-card" id="ex4">
+            <div class="exercise-card">
                 <div class="exercise-title"><span class="num">4</span> اكتشف أخطاء أمين وصححها</div>
-                <p><strong>1) كتب أمين:</strong> الكتابة بالكلمات للعدد 60 015 هي: "ستون ألفاً ومائة وخمسة".</p>
-                <input type="text" id="q4a" placeholder="التصحيح..." style="width:100%;">
+                <p><strong>1) كتب أمين:</strong> الكتابة بالكلمات للعدد <span class="ltr-number">60 015</span> هي: "ستون ألفاً ومائة وخمسة".</p>
+                <input type="text" id="q4a" placeholder="التصحيح...">
                 <div class="feedback-inline" id="f4a"></div>
 
-                <p style="margin-top:12px;"><strong>2) كتب أمين:</strong> تفكيك العدد 14 520 هو: (1 × 10000) + (4 × 1000) + (5 × 100) + 2</p>
-                <input type="text" id="q4b" placeholder="التصحيح..." style="width:100%;">
+                <p style="margin-top:14px;"><strong>2) كتب أمين:</strong> تفكيك العدد <span class="ltr-number">14 520</span> هو: (<span class="ltr-number">1</span> × <span class="ltr-number">10000</span>) + (<span class="ltr-number">4</span> × <span class="ltr-number">1000</span>) + (<span class="ltr-number">5</span> × <span class="ltr-number">100</span>) + <span class="ltr-number">2</span></p>
+                <input type="text" id="q4b" placeholder="التصحيح...">
                 <div class="feedback-inline" id="f4b"></div>
 
-                <p style="margin-top:12px;"><strong>3) كتب أمين:</strong> عدد الآلاف في العدد 78 314 هو 8.</p>
-                <input type="text" id="q4c" placeholder="التصحيح..." style="width:100%;">
+                <p style="margin-top:14px;"><strong>3) كتب أمين:</strong> عدد الآلاف في العدد <span class="ltr-number">78 314</span> هو <span class="ltr-number">8</span>.</p>
+                <input type="text" id="q4c" placeholder="التصحيح...">
                 <div class="feedback-inline" id="f4c"></div>
             </div>
 
@@ -331,7 +358,7 @@
         </div>
 
         <div class="result-panel" id="resultPanel">
-            <h3 style="text-align:center;">نتيجتك</h3>
+            <h3 style="text-align:center; font-size:1.3rem;">نتيجتك</h3>
             <div class="final-score" id="finalScoreDisplay">0 / 10</div>
             <div id="weaknessContainer"></div>
         </div>
@@ -340,19 +367,14 @@
 
     <script>
         (function() {
-            // --- الإجابات الصحيحة ---
             const answers = {
-                // التمرين الأول
                 q1a: "6", q1b: "8706", q1c: "0", q1d: "870",
                 q1e: "4", q1f: "3094", q1g: "9", q1h: "309",
                 q1i: "0", q1j: "6150", q1k: "5", q1l: "615",
-                // التمرين الثاني
                 q2a: "45207", q2b: "70904", q2c: "37502",
-                // التمرين الثالث
                 q3aL: "30000", q3aR: "40000",
                 q3bL: "80000", q3bR: "90000",
                 q3cL: "50000", q3cR: "60000",
-                // التمرين الرابع - تقبل صيغ متعددة
                 q4a: ["ستون ألفا وخمسة عشر", "ستون ألفاً وخمسة عشر", "ستون ألف وخمسة عشر", "ستون ألفا و 15", "ستون الفا وخمسة عشر", "ستون ألف و خمسة عشر"],
                 q4b: ["(1 × 10000) + (4 × 1000) + (5 × 100) + (2 × 10)", "(1×10000)+(4×1000)+(5×100)+(2×10)", "1×10000 + 4×1000 + 5×100 + 2×10", "(1×10000)+(4×1000)+(5×100)+20"],
                 q4c: ["78", "78 ألف", "78 ألفا", "ثمانية وسبعون", "78 الف", "ثمانية و سبعون"]
@@ -387,9 +409,7 @@
                 if (checkGroup(['q3bL', 'q3bR']) && checkGroup(['q3cL', 'q3cR'])) score++;
                 else details.push('التمرين 3 - حصر 81 099 و 59 600');
 
-                let q4aCorrect = checkSingle('q4a');
-                let q4bCorrect = checkSingle('q4b');
-                if (q4aCorrect && q4bCorrect) score++;
+                if (checkSingle('q4a') && checkSingle('q4b')) score++;
                 else details.push('التمرين 4 - السؤال 1 و 2');
                 if (checkSingle('q4c')) score++;
                 else details.push('التمرين 4 - السؤال 3');
@@ -410,7 +430,6 @@
                 if (!el) return false;
                 const val = cleanString(el.value);
                 const ans = answers[id];
-                
                 if (Array.isArray(ans)) {
                     return ans.some(a => cleanString(a) === val);
                 }
@@ -424,18 +443,15 @@
                     const val = cleanString(el.value);
                     const ans = answers[id];
                     let isCorrect = false;
-                    
                     if (val === '') {
                         el.classList.remove('correct-input', 'wrong-input');
                         return;
                     }
-                    
                     if (Array.isArray(ans)) {
                         isCorrect = ans.some(a => cleanString(a) === val);
                     } else {
                         isCorrect = (val === cleanString(ans));
                     }
-                    
                     if (isCorrect) {
                         el.classList.add('correct-input');
                         el.classList.remove('wrong-input');
@@ -484,7 +500,6 @@
             });
 
             document.getElementById('resetBtn').addEventListener('click', clearAll);
-
             updateLiveScore(0);
         })();
     </script>
