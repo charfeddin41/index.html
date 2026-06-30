@@ -2,8 +2,15 @@
 <html lang="ar" dir="rtl">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
     <title>ابتدائيتي - تعميق الفهم في الأعداد إلى 99 999</title>
+
+    <!-- إعدادات الهاتف الإضافية -->
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="mobile-web-app-capable" content="yes">
+    <meta name="theme-color" content="#1a73e8">
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>📘</text></svg>">
+
     <style>
         :root {
             --primary: #1a73e8;
@@ -19,6 +26,7 @@
             box-sizing: border-box;
             margin: 0;
             padding: 0;
+            -webkit-tap-highlight-color: transparent;
         }
 
         body {
@@ -29,6 +37,8 @@
             display: flex;
             justify-content: center;
             padding: 10px;
+            -webkit-text-size-adjust: 100%;
+            touch-action: manipulation;
         }
 
         .app-container {
@@ -110,6 +120,7 @@
         .table-wrapper {
             overflow-x: auto;
             -webkit-overflow-scrolling: touch;
+            scrollbar-width: thin;
         }
         table {
             width: 100%;
@@ -171,7 +182,7 @@
             outline: none;
             border-color: var(--primary);
             background: white;
-            box-shadow: 0 0 0 3px rgba(26, 115, 232, 0.1);
+            box-shadow: 0 0 0 3px rgba(26, 115, 232, 0.15);
         }
         input.correct-input {
             border-color: var(--correct) !important;
@@ -184,6 +195,16 @@
             background: #fce8e6;
             color: var(--wrong);
             font-weight: 700;
+        }
+
+        /* إخفاء الأسهم في مدخلات الأرقام */
+        input[type="number"]::-webkit-inner-spin-button,
+        input[type="number"]::-webkit-outer-spin-button {
+            -webkit-appearance: none;
+            margin: 0;
+        }
+        input[type="number"] {
+            -moz-appearance: textfield;
         }
 
         .feedback-inline {
@@ -222,15 +243,24 @@
             margin: 12px 0 6px;
             transition: 0.2s;
             font-family: inherit;
+            -webkit-tap-highlight-color: transparent;
+            user-select: none;
         }
         .btn:hover {
             background: #1557b0;
+        }
+        .btn:active {
+            transform: scale(0.97);
+            background: #0d5bb5;
         }
         .btn-outline {
             background: white;
             color: var(--primary);
             border: 2px solid var(--primary);
             margin-top: 4px;
+        }
+        .btn-outline:active {
+            background: #e8f0fe;
         }
 
         .result-panel {
@@ -280,6 +310,111 @@
             color: #80868b;
             font-size: 0.85rem;
         }
+
+        /* ========== تحسينات الهاتف ========== */
+        @media screen and (max-width: 480px) {
+            body {
+                padding: 0;
+            }
+            .app-container {
+                border-radius: 0;
+                min-height: 100dvh;
+            }
+            .header {
+                padding: 14px 14px;
+            }
+            .header .logo {
+                font-size: 1.4rem;
+            }
+            .header .subtitle {
+                font-size: 0.8rem;
+            }
+            .score-pill {
+                font-size: 0.95rem;
+                padding: 6px 14px;
+            }
+            .content {
+                padding: 10px 8px 8px;
+            }
+            .exercise-card {
+                padding: 14px 10px;
+                border-radius: 12px;
+                margin-bottom: 12px;
+            }
+            .exercise-title {
+                font-size: 1rem;
+                margin-bottom: 10px;
+            }
+            .exercise-title .num {
+                width: 26px;
+                height: 26px;
+                font-size: 0.85rem;
+                min-width: 26px;
+            }
+            table {
+                font-size: 0.85rem;
+                min-width: 440px;
+            }
+            th, td {
+                padding: 10px 4px;
+            }
+            td {
+                font-size: 0.95rem;
+            }
+            .ltr-number {
+                font-size: 0.95rem;
+            }
+            input {
+                width: 65px;
+                padding: 10px 4px;
+                font-size: 0.9rem;
+            }
+            .clue-box {
+                font-size: 0.9rem;
+                padding: 10px;
+            }
+            p {
+                font-size: 0.9rem;
+            }
+            .btn {
+                padding: 14px 20px;
+                font-size: 1rem;
+            }
+            .final-score {
+                font-size: 2rem;
+            }
+            .weakness-list li {
+                font-size: 0.9rem;
+                padding: 10px 12px;
+            }
+            .strength-msg {
+                font-size: 0.95rem;
+            }
+        }
+
+        @media screen and (max-width: 360px) {
+            table {
+                min-width: 380px;
+                font-size: 0.75rem;
+            }
+            th, td {
+                padding: 8px 2px;
+            }
+            td {
+                font-size: 0.8rem;
+            }
+            .ltr-number {
+                font-size: 0.8rem;
+            }
+            input {
+                width: 55px;
+                padding: 8px 2px;
+                font-size: 0.8rem;
+            }
+            .header .logo {
+                font-size: 1.2rem;
+            }
+        }
     </style>
 </head>
 <body>
@@ -309,15 +444,15 @@
             <div class="exercise-card">
                 <div class="exercise-title"><span class="num">2</span> البحث عن العدد المجهول</div>
                 <div class="clue-box">أ) أنا عدد، عدد مئاتي هو <span class="ltr-number">452</span>، ورقم آحادي <span class="ltr-number">7</span>، ورقم عشراتي <span class="ltr-number">0</span>. فمن أنا؟</div>
-                <input type="text" id="q2a" placeholder="العدد هو..." style="direction:ltr; text-align:center; width:200px;">
+                <input type="text" id="q2a" placeholder="العدد هو..." style="direction:ltr; text-align:center; width:200px; max-width:100%;">
                 <div class="feedback-inline" id="f2a"></div>
 
                 <div class="clue-box">ب) أنا عدد أساوي: (<span class="ltr-number">7</span> × <span class="ltr-number">10000</span>) + (<span class="ltr-number">9</span> × <span class="ltr-number">100</span>) + <span class="ltr-number">4</span></div>
-                <input type="text" id="q2b" placeholder="العدد هو..." style="direction:ltr; text-align:center; width:200px;">
+                <input type="text" id="q2b" placeholder="العدد هو..." style="direction:ltr; text-align:center; width:200px; max-width:100%;">
                 <div class="feedback-inline" id="f2b"></div>
 
                 <div class="clue-box">ج) أنا عدد أتكون من: <span class="ltr-number">36</span> ألفاً و <span class="ltr-number">15</span> مائة و <span class="ltr-number">2</span> وحدات.</div>
-                <input type="text" id="q2c" placeholder="العدد هو..." style="direction:ltr; text-align:center; width:200px;">
+                <input type="text" id="q2c" placeholder="العدد هو..." style="direction:ltr; text-align:center; width:200px; max-width:100%;">
                 <div class="feedback-inline" id="f2c"></div>
             </div>
 
@@ -325,15 +460,15 @@
             <div class="exercise-card">
                 <div class="exercise-title"><span class="num">3</span> حصر الأعداد بين عشرتي آلاف</div>
                 <p>... &lt; <span class="ltr-number">34 512</span> &lt; ...</p>
-                <input type="text" id="q3aL" placeholder="الأصغر" style="direction:ltr; text-align:center; width:120px;"> &nbsp; &lt; <span class="ltr-number">34 512</span> &lt; &nbsp; <input type="text" id="q3aR" placeholder="الأكبر" style="direction:ltr; text-align:center; width:120px;">
+                <input type="text" id="q3aL" placeholder="الأصغر" style="direction:ltr; text-align:center; width:120px; max-width:45%;"> &nbsp; &lt; <span class="ltr-number">34 512</span> &lt; &nbsp; <input type="text" id="q3aR" placeholder="الأكبر" style="direction:ltr; text-align:center; width:120px; max-width:45%;">
                 <div class="feedback-inline" id="f3a"></div>
 
                 <p style="margin-top:14px;">... &lt; <span class="ltr-number">81 099</span> &lt; ...</p>
-                <input type="text" id="q3bL" placeholder="الأصغر" style="direction:ltr; text-align:center; width:120px;"> &nbsp; &lt; <span class="ltr-number">81 099</span> &lt; &nbsp; <input type="text" id="q3bR" placeholder="الأكبر" style="direction:ltr; text-align:center; width:120px;">
+                <input type="text" id="q3bL" placeholder="الأصغر" style="direction:ltr; text-align:center; width:120px; max-width:45%;"> &nbsp; &lt; <span class="ltr-number">81 099</span> &lt; &nbsp; <input type="text" id="q3bR" placeholder="الأكبر" style="direction:ltr; text-align:center; width:120px; max-width:45%;">
                 <div class="feedback-inline" id="f3b"></div>
 
                 <p style="margin-top:14px;">... &lt; <span class="ltr-number">59 600</span> &lt; ...</p>
-                <input type="text" id="q3cL" placeholder="الأصغر" style="direction:ltr; text-align:center; width:120px;"> &nbsp; &lt; <span class="ltr-number">59 600</span> &lt; &nbsp; <input type="text" id="q3cR" placeholder="الأكبر" style="direction:ltr; text-align:center; width:120px;">
+                <input type="text" id="q3cL" placeholder="الأصغر" style="direction:ltr; text-align:center; width:120px; max-width:45%;"> &nbsp; &lt; <span class="ltr-number">59 600</span> &lt; &nbsp; <input type="text" id="q3cR" placeholder="الأكبر" style="direction:ltr; text-align:center; width:120px; max-width:45%;">
                 <div class="feedback-inline" id="f3c"></div>
             </div>
 
