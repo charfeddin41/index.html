@@ -352,13 +352,12 @@
                 q3aL: "30000", q3aR: "40000",
                 q3bL: "80000", q3bR: "90000",
                 q3cL: "50000", q3cR: "60000",
-                // التمرين الرابع
-                q4a: "ستون ألفا وخمسة عشر", // الخيار الأكثر شيوعاً مع التشكيل الجزئي
-                q4b: "(1 × 10000) + (4 × 1000) + (5 × 100) + (2 × 10)", 
-                q4c: "78"
+                // التمرين الرابع - تقبل صيغ متعددة
+                q4a: ["ستون ألفا وخمسة عشر", "ستون ألفاً وخمسة عشر", "ستون ألف وخمسة عشر", "ستون ألفا و 15", "ستون الفا وخمسة عشر", "ستون ألف و خمسة عشر"],
+                q4b: ["(1 × 10000) + (4 × 1000) + (5 × 100) + (2 × 10)", "(1×10000)+(4×1000)+(5×100)+(2×10)", "1×10000 + 4×1000 + 5×100 + 2×10", "(1×10000)+(4×1000)+(5×100)+20"],
+                q4c: ["78", "78 ألف", "78 ألفا", "ثمانية وسبعون", "78 الف", "ثمانية و سبعون"]
             };
 
-            // عدد الأسئلة الفرعية التي تحسب في النقطة
             const totalQuestions = 10;
 
             function cleanString(str) {
@@ -369,7 +368,6 @@
                 let score = 0;
                 let details = [];
 
-                // التمرين 1 (3 نقاط)
                 if (checkGroup(['q1a', 'q1b', 'q1c', 'q1d'])) score++;
                 else details.push('التمرين 1 - الصف 87 062');
                 if (checkGroup(['q1e', 'q1f', 'q1g', 'q1h'])) score++;
@@ -377,7 +375,6 @@
                 if (checkGroup(['q1i', 'q1j', 'q1k', 'q1l'])) score++;
                 else details.push('التمرين 1 - الصف 61 500');
 
-                // التمرين 2 (3 نقاط)
                 if (checkSingle('q2a')) score++;
                 else details.push('التمرين 2 - السؤال أ');
                 if (checkSingle('q2b')) score++;
@@ -385,13 +382,11 @@
                 if (checkSingle('q2c')) score++;
                 else details.push('التمرين 2 - السؤال ج');
 
-                // التمرين 3 (نقطتان)
                 if (checkGroup(['q3aL', 'q3aR'])) score++;
                 else details.push('التمرين 3 - حصر 34 512');
                 if (checkGroup(['q3bL', 'q3bR']) && checkGroup(['q3cL', 'q3cR'])) score++;
                 else details.push('التمرين 3 - حصر 81 099 و 59 600');
 
-                // التمرين 4 (نقطتان)
                 let q4aCorrect = checkSingle('q4a');
                 let q4bCorrect = checkSingle('q4b');
                 if (q4aCorrect && q4bCorrect) score++;
@@ -413,7 +408,13 @@
             function checkSingle(id) {
                 const el = document.getElementById(id);
                 if (!el) return false;
-                return cleanString(el.value) === cleanString(answers[id]);
+                const val = cleanString(el.value);
+                const ans = answers[id];
+                
+                if (Array.isArray(ans)) {
+                    return ans.some(a => cleanString(a) === val);
+                }
+                return val === cleanString(ans);
             }
 
             function markInputs() {
@@ -421,10 +422,21 @@
                     const el = document.getElementById(id);
                     if (!el) return;
                     const val = cleanString(el.value);
-                    const ans = cleanString(answers[id]);
+                    const ans = answers[id];
+                    let isCorrect = false;
+                    
                     if (val === '') {
                         el.classList.remove('correct-input', 'wrong-input');
-                    } else if (val === ans) {
+                        return;
+                    }
+                    
+                    if (Array.isArray(ans)) {
+                        isCorrect = ans.some(a => cleanString(a) === val);
+                    } else {
+                        isCorrect = (val === cleanString(ans));
+                    }
+                    
+                    if (isCorrect) {
                         el.classList.add('correct-input');
                         el.classList.remove('wrong-input');
                     } else {
